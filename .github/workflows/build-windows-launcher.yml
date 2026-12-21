@@ -1,0 +1,62 @@
+name: Build Windows presentation launcher
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "distribution/**"
+      - ".github/workflows/build-windows-launcher.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  package-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish self-contained Windows executable
+        run: >-
+          dotnet publish distribution/launcher-src/Launcher.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output distribution/publish
+
+      - name: Assemble portable distribution
+        run: |
+          $out = Join-Path $PWD 'distribution\package'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item 'distribution\publish\Lancer_Presentation.exe' $out
+          Copy-Item 'distribution\web' (Join-Path $out 'web') -Recurse
+          @'
+          OndeLab — Présentation de diffraction de la lumière
+
+          Utilisation : décompressez le dossier complet puis double-cliquez sur Lancer_Presentation.exe.
+          Le navigateur par défaut s'ouvrira sur la présentation. Aucun Node.js, npm ou runtime .NET n'est requis sur cet ordinateur.
+          Gardez la fenêtre du lanceur ouverte pendant l'utilisation ; fermez-la pour arrêter le serveur.
+          Le lanceur sélectionne un port local libre et empêche le démarrage de plusieurs instances.
+          Si le navigateur ne s'ouvre pas, copiez l'adresse affichée. En cas de blocage, autorisez l'application sur le réseau privé dans le pare-feu Windows.
+          '@ | Set-Content -Encoding UTF8 (Join-Path $out 'README.txt')
+          Compress-Archive -Path (Join-Path $out '*') -DestinationPath (Join-Path $PWD 'Lancer_Presentation_Windows_x64.zip') -Force
+          if (-not (Test-Path (Join-Path $out 'Lancer_Presentation.exe'))) { throw 'Executable missing from package.' }
+          if (-not (Test-Path (Join-Path $out 'web\index.html'))) { throw 'Presentation missing from package.' }
+
+      - name: Upload ready-to-distribute package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lancer_Presentation_Windows_x64
+          path: Lancer_Presentation_Windows_x64.zip
+          if-no-files-found: error
+          retention-days: 30
