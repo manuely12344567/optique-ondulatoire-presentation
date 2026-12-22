@@ -15,19 +15,20 @@ main {
 .home-page:before,
 .cover-page:before,
 .end-page:before {
+  opacity: 1;
+}
+.home-page:before {
   background:
-    linear-gradient(90deg, #fffffffa 0%, #fffffff0 38%, #ffffffa8 68%, #ffffff10 100%),
-    linear-gradient(0deg, #fffffff0, #ffffff22 72%),
+    linear-gradient(90deg, #fff 0%, #fffffff7 34%, #ffffffba 53%, #ffffff12 85%),
+    linear-gradient(0deg, #ffffffcc, transparent 30%, transparent 75%, #ffffffaa),
     url("/assets/illustrations/prisme.jpg") center/cover no-repeat;
-  opacity: 0.22;
 }
 .cover-page:before,
 .end-page:before {
   background:
-    linear-gradient(90deg, #fffffff5 0%, #ffffffe6 46%, #ffffff22 100%),
-    linear-gradient(0deg, #fffffff0, #ffffff18 75%),
+    linear-gradient(90deg, #fff 0%, #fffffff2 34%, #ffffffa8 53%, #ffffff08 86%),
+    linear-gradient(0deg, #ffffffdd, transparent 28%, transparent 74%, #ffffff99),
     url("/assets/illustrations/fente.jpg") center/cover no-repeat;
-  opacity: 0.16;
 }
 header, footer, section { color: #172b46; }
 h1, h2, h3, h4, p, small, label, article, .hero p, .member small,
