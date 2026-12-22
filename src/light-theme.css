@@ -1,0 +1,93 @@
+/* Clean light palette: white canvas, ink navy, and restrained cobalt/teal accents. */
+:root {
+  color: #172b46;
+  background: #fff;
+  --cyan: #087f9f;
+  --line: #89a9c755;
+}
+body { color: #172b46; background: #fff; }
+main {
+  color: #172b46;
+  background: #fff !important;
+}
+.ambient { opacity: 0.16; }
+.ambient:after { opacity: 0.12; }
+.home-page:before,
+.cover-page:before,
+.end-page:before {
+  background:
+    linear-gradient(90deg, #fffffffa 0%, #fffffff0 38%, #ffffffa8 68%, #ffffff10 100%),
+    linear-gradient(0deg, #fffffff0, #ffffff22 72%),
+    url("/assets/illustrations/prisme.jpg") center/cover no-repeat;
+  opacity: 0.22;
+}
+.cover-page:before,
+.end-page:before {
+  background:
+    linear-gradient(90deg, #fffffff5 0%, #ffffffe6 46%, #ffffff22 100%),
+    linear-gradient(0deg, #fffffff0, #ffffff18 75%),
+    url("/assets/illustrations/fente.jpg") center/cover no-repeat;
+  opacity: 0.16;
+}
+header, footer, section { color: #172b46; }
+h1, h2, h3, h4, p, small, label, article, .hero p, .member small,
+.cover small, .caption, .headinfo, .number, .number span, .keys,
+figure small, figure label, svg text { color: #273e5b; fill: #273e5b; }
+.logo span, b, .headinfo span, .eyebrow, .end p, .by, .formula,
+.counter, .number b, .hero p span, .hero p svg, .plan svg { color: #087f9f; }
+.hero strong, .member strong, .cover strong {
+  background: linear-gradient(100deg, #087f9f, #1467ad 65%, #485dc4);
+  color: transparent;
+  background-clip: text;
+}
+button, nav button, .dialoghead button, footer nav button {
+  color: #203a58;
+  border-color: #b9c9d9;
+  background: #f5f8fc;
+}
+button:hover:not(:disabled) {
+  color: #075f7d;
+  background: #e8f3f8;
+  border-color: #66a9be;
+}
+.start {
+  color: #fff;
+  background: linear-gradient(110deg, #087f9f, #176bb1);
+  box-shadow: 0 5px 28px #176bb126;
+}
+.start:hover:not(:disabled) { color: #fff; background: #075f7d; }
+footer nav button:nth-child(2),
+footer nav .forward { background: #e8f3f8; }
+.track { background: #d3dfeb; }
+.plan .compare > div, figure {
+  color: #213b59;
+  border-color: #d6e0eb;
+  background: #f7f9fc;
+  box-shadow: 0 0.7em 2em #263c5610;
+}
+.portrait {
+  border-color: #87b7c8;
+  background: radial-gradient(ellipse at center, #e8f4f8, #e7edf5 80%);
+  box-shadow: 0 0.6em 2em #29456216, inset 0 0 1em #fff;
+}
+.portrait svg { color: #6b9fb3; fill: #c3e2e9; }
+figure small, figure label { color: #3c5068; }
+svg text { fill: #354b66; }
+.axis { stroke: #8196ad; }
+.front, .wave { stroke: #087f9f; }
+.formula { color: #075f7d; }
+[role="status"], dialog {
+  color: #172b46;
+  background: #fff;
+  border-color: #cbd8e5;
+  box-shadow: 0 1em 8em #172b4630;
+  scrollbar-color: #87a9bb #eef3f8;
+}
+.dialoghead { background: #fff; }
+dialog::backdrop { background: #172b4660; }
+dialog h4 { color: #087f9f; }
+dialog .active { color: #075f7d; background: #e8f3f8; }
+button:focus-visible, input:focus-visible { outline-color: #176bb1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; }
+}
