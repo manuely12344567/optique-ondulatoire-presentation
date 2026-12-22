@@ -72,7 +72,7 @@ function Pattern({
     />
   );
 }
-const cyan = "#45eaff";
+const cyan = "#087f9f";
 function curve(f: (x: number) => number, color = cyan, dash = false) {
   return (
     <polyline
@@ -102,7 +102,7 @@ function Plot({
       <text x="25" y="22">
         I / Imax
       </text>
-      {n > 1 && !bare && curve(env, "#8fa9ff", true)}
+      {n > 1 && !bare && curve(env, "#5674a8", true)}
       {curve((x) => (bare ? multi(x, n) : env(x) * multi((x - 0.5) * 24, n)))}
       <text x="20" y="174">
         {bare ? "0" : "−3"}
@@ -138,8 +138,8 @@ function Pair({
       <svg viewBox="0 0 420 160">
         <path d="M20 12V150H404" className="axis" />
         {curve((x) => f(x, distance / 2), cyan, true)}
-        {curve((x) => f(x, -distance / 2), "#897aff", true)}
-        {curve((x) => f(x, distance / 2) + f(x, -distance / 2), "white")}
+        {curve((x) => f(x, -distance / 2), "#7355b5", true)}
+        {curve((x) => f(x, distance / 2) + f(x, -distance / 2), "#183553")}
       </svg>
     </div>
   );
@@ -191,7 +191,7 @@ export function Beam({
                   cx="163"
                   cy={170 + ((j - 2) * gap) / 5}
                   r="4"
-                  fill="white"
+                  fill="#176bb1"
                   className="shine"
                 />
                 {list(14).map((i) => (
@@ -256,7 +256,7 @@ function Setup({ kind, value }: { kind: string; value: number }) {
     <svg viewBox="0 0 440 320">
       <path className="axis" d="M0 160H440" />
       <path d="M0 160H125" stroke={cyan} strokeWidth="5" className="shine" />
-      <path d="M100 153l12 7-12 7" stroke="white" fill="none" />
+      <path d="M100 153l12 7-12 7" stroke="#31516e" fill="none" />
       {orders ? (
         <>
           {list(15).map((i) => (
@@ -293,7 +293,7 @@ function Setup({ kind, value }: { kind: string; value: number }) {
           <path
             d="M200 160 A75 75 0 0 0 194.3 131.4"
             fill="none"
-            stroke="white"
+            stroke="#31516e"
             opacity={kind === "orders" ? 1 : 0}
           />
           {kind === "orders" && (
@@ -307,8 +307,8 @@ function Setup({ kind, value }: { kind: string; value: number }) {
         </>
       ) : (
         <>
-          <path d="M125 30V145M125 175V285" stroke="#91afca" strokeWidth="9" />
-          <path d={`M${end} 25V290`} stroke="#c8dfff" strokeWidth="4" />
+          <path d="M125 30V145M125 175V285" stroke="#71869e" strokeWidth="9" />
+          <path d={`M${end} 25V290`} stroke="#9aadc1" strokeWidth="4" />
           {lens ? (
             <>
               <ellipse
@@ -326,7 +326,7 @@ function Setup({ kind, value }: { kind: string; value: number }) {
                       key={j}
                       className="draw"
                       d={`M125 ${160 + j}L245 ${160 + j + i * 60}L405 ${160 + i * 80}`}
-                      stroke={i === 0 ? "white" : cyan}
+                      stroke={i === 0 ? "#31516e" : cyan}
                       fill="none"
                     />
                   ))}
@@ -434,7 +434,7 @@ function Motif({ kind }: { kind: string }) {
       ))}
       {kind === "period" ? (
         <>
-          <path d="M92 145v30m72 0v-30M92 160H164" stroke="white" />
+          <path d="M92 145v30m72 0v-30M92 160H164" stroke="#31516e" />
           <text x="110" y="202">
             p
           </text>

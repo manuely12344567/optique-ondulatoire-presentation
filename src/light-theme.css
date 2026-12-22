@@ -76,6 +76,21 @@ figure small, figure label { color: #3c5068; }
 svg text { fill: #354b66; }
 .axis { stroke: #8196ad; }
 .front, .wave { stroke: #087f9f; }
+.front { stroke-width: 1.9; }
+.wave { stroke-width: 1.55; }
+.axis { stroke: #71869e; }
+.shine { filter: drop-shadow(0 0 2px #087f9f55); }
+section:after {
+  background: linear-gradient(
+    105deg,
+    transparent 41%,
+    #1681ad12 47%,
+    #1681ad36 49.5%,
+    #3276b22b 50.3%,
+    transparent 54%
+  );
+  opacity: 0.8;
+}
 .formula { color: #075f7d; }
 [role="status"], dialog {
   color: #172b46;
